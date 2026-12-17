@@ -28,6 +28,7 @@ function unauthenticated() {
 }
 
 async function renderRoute(path: string) {
+  server.use(http.get("/api/v1/runtime-health", () => HttpResponse.json({ observed_at: "2026-01-01T00:00:00Z", execution_available: true, owner_jobs: { queued: 3 }, package_sandbox: { supported: true, platform: "linux", backend: "test", reason: null } })));
   const result = renderWithRouter(appRoutes, { initialEntries: [path] });
   return { user: userEvent.setup(), ...result };
 }

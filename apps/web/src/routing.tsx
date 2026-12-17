@@ -19,7 +19,7 @@ import { PackagesPage } from "./pages/PackagesPage";
 import { PackageInstallPage } from "./pages/PackageInstallPage";
 import { PackageDetailPage } from "./pages/PackageDetailPage";
 import { SetupPage } from "./pages/SetupPage";
-import { AppNavigation } from "./components/AppNavigation";
+import { ControlRoom } from "./components/ControlRoom";
 import { ConnectionsPage } from "./pages/ConnectionsPage";
 import { RuntimeHealthPage } from "./pages/RuntimeHealthPage";
 import { SecurityPage } from "./pages/SecurityPage";
@@ -121,9 +121,9 @@ function SessionView({ page }: { page: Page }) {
   // the new location while the gate still held the previous session, redirected straight back, and
   // bounced the user off the page they had just reached.
   if (page === "setup" || page === "login") {
-    return <><AppNavigation /><Navigate to={sessionDestination(location.state)} replace /></>;
+    return <Navigate to={sessionDestination(location.state)} replace />;
   }
-  return <><AppNavigation /><AuthenticatedView page={page} user={session.user} /></>;
+  return <ControlRoom user={session.user}><AuthenticatedView page={page} /></ControlRoom>;
 }
 
 /** Where an authenticated session leaves setup or login for. Anything unrecognised goes home. */
@@ -137,9 +137,9 @@ function sessionDestination(state: unknown): string {
     : "/";
 }
 
-function AuthenticatedView({page, user}: {page: Page; user: User}) {
+function AuthenticatedView({page}: {page: Page}) {
   if (page === "home") {
-    return <DashboardPage user={user} />;
+    return <DashboardPage />;
   }
   if (page === "agents") {
     return <AgentInstancesPage />;
