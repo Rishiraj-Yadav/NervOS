@@ -50,7 +50,7 @@ export function ConfigSchemaForm({
   if (!hasProperties) {
     return (
       <div className="space-y-2">
-        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+        <label className="block text-sm font-medium text-gray-700">
           Package Configuration (JSON)
         </label>
         <textarea
@@ -58,10 +58,10 @@ export function ConfigSchemaForm({
           onChange={handleJsonTextChange}
           disabled={disabled}
           rows={4}
-          className="w-full font-mono text-sm p-2 border rounded dark:bg-gray-800 dark:border-gray-700"
+          className="w-full font-mono text-sm p-2 border rounded"
           placeholder="{}"
         />
-        {jsonError && <p className="text-xs text-red-500">{jsonError}</p>}
+        {jsonError && <p className="text-xs text-red-700">{jsonError}</p>}
       </div>
     );
   }
@@ -69,13 +69,13 @@ export function ConfigSchemaForm({
   return (
     <div className="space-y-4">
       <div className="flex justify-between items-center">
-        <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+        <span className="text-sm font-medium text-gray-700">
           Configuration Settings
         </span>
         <button
           type="button"
           onClick={() => setUseRawJson(!useRawJson)}
-          className="text-xs text-blue-600 dark:text-blue-400 hover:underline"
+          className="secondary text-xs"
         >
           {useRawJson ? "Switch to Form Mode" : "Switch to Raw JSON"}
         </button>
@@ -88,9 +88,9 @@ export function ConfigSchemaForm({
             onChange={handleJsonTextChange}
             disabled={disabled}
             rows={6}
-            className="w-full font-mono text-sm p-2 border rounded dark:bg-gray-800 dark:border-gray-700"
+            className="w-full font-mono text-sm p-2 border rounded"
           />
-          {jsonError && <p className="text-xs text-red-500">{jsonError}</p>}
+          {jsonError && <p className="text-xs text-red-700">{jsonError}</p>}
         </div>
       ) : (
         <div className="space-y-3">
@@ -114,11 +114,11 @@ export function ConfigSchemaForm({
                     className="mt-1"
                   />
                   <div>
-                    <label htmlFor={`prop-${key}`} className="text-sm font-medium text-gray-900 dark:text-gray-100">
+                    <label htmlFor={`prop-${key}`} className="text-sm font-medium text-gray-900">
                       {title}
-                      {isImmutable && <span className="ml-1 text-xs text-amber-500 font-normal">(Immutable)</span>}
+                      {isImmutable && <span className="ml-1 text-xs text-amber-800 font-normal">(Immutable)</span>}
                     </label>
-                    {description && <p className="text-xs text-gray-500 dark:text-gray-400">{description}</p>}
+                    {description && <p className="text-xs text-gray-500">{description}</p>}
                   </div>
                 </div>
               );
@@ -127,9 +127,9 @@ export function ConfigSchemaForm({
             if (propType === "integer" || propType === "number") {
               return (
                 <div key={key} className="space-y-1">
-                  <label htmlFor={`prop-${key}`} className="block text-sm font-medium text-gray-900 dark:text-gray-100">
+                  <label htmlFor={`prop-${key}`} className="block text-sm font-medium text-gray-900">
                     {title}
-                    {isImmutable && <span className="ml-1 text-xs text-amber-500 font-normal">(Immutable)</span>}
+                    {isImmutable && <span className="ml-1 text-xs text-amber-800 font-normal">(Immutable)</span>}
                   </label>
                   <input
                     type="number"
@@ -137,18 +137,18 @@ export function ConfigSchemaForm({
                     value={currentValue !== undefined ? Number(currentValue) : ""}
                     onChange={(e) => handleFieldChange(key, e.target.value === "" ? undefined : Number(e.target.value))}
                     disabled={isFieldDisabled}
-                    className="w-full p-2 border rounded text-sm dark:bg-gray-800 dark:border-gray-700"
+                    className="w-full p-2 border rounded text-sm"
                   />
-                  {description && <p className="text-xs text-gray-500 dark:text-gray-400">{description}</p>}
+                  {description && <p className="text-xs text-gray-500">{description}</p>}
                 </div>
               );
             }
 
             return (
               <div key={key} className="space-y-1">
-                <label htmlFor={`prop-${key}`} className="block text-sm font-medium text-gray-900 dark:text-gray-100">
+                <label htmlFor={`prop-${key}`} className="block text-sm font-medium text-gray-900">
                   {title}
-                  {isImmutable && <span className="ml-1 text-xs text-amber-500 font-normal">(Immutable)</span>}
+                  {isImmutable && <span className="ml-1 text-xs text-amber-800 font-normal">(Immutable)</span>}
                 </label>
                 <input
                   type="text"
@@ -156,9 +156,9 @@ export function ConfigSchemaForm({
                   value={currentValue !== undefined ? String(currentValue) : ""}
                   onChange={(e) => handleFieldChange(key, e.target.value)}
                   disabled={isFieldDisabled}
-                  className="w-full p-2 border rounded text-sm dark:bg-gray-800 dark:border-gray-700"
+                  className="w-full p-2 border rounded text-sm"
                 />
-                {description && <p className="text-xs text-gray-500 dark:text-gray-400">{description}</p>}
+                {description && <p className="text-xs text-gray-500">{description}</p>}
               </div>
             );
           })}
