@@ -1,8 +1,8 @@
+import { Glyph } from "../components/Glyph";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useMarketplace, useMarketplaceApproval, useMarketplaceInstall, useMarketplaceRelease, useMarketplaceVersions } from "../api/marketplaceQueries";
 import { ErrorState, LoadingState } from "../components/AsyncState";
-import { Brand } from "../components/Brand";
 import { cancelMarketplaceRequest } from "../api/marketplace";
 
 export function MarketplacePage() {
@@ -19,17 +19,13 @@ export function MarketplacePage() {
   const release = useMarketplaceRelease(selectedPackage, selectedVersion);
 
   return (
-    <main className="dashboard-shell">
-      <header className="topbar">
-        <Brand />
-        <Link className="button-link secondary" to="/dashboard">Dashboard</Link>
-      </header>
+    <main className="dashboard-shell catalog">
       <section className="dashboard-content" aria-labelledby="marketplace-title">
         <p className="eyebrow">Hosted catalog</p>
         <h1 id="marketplace-title">Marketplace</h1>
         <p className="lede">Discover public agent packages from the configured Marketplace.</p>
         <form
-          className="panel flex gap-2"
+          className="catalog-search"
           onSubmit={(event) => { event.preventDefault(); setSubmitted(query.trim()); }}
         >
           <input
@@ -45,18 +41,19 @@ export function MarketplacePage() {
         {marketplace.isPending ? <LoadingState message="Loading Marketplace…" /> : null}
         {marketplace.isError ? <ErrorState error={marketplace.error} onRetry={() => void marketplace.refetch()} /> : null}
         {marketplace.data ? (
-          <div className="panel">
+          <div className="catalog-results">
             {marketplace.data.items.length === 0 ? <p>No public packages found.</p> : (
-              <ul aria-label="Marketplace packages" className="space-y-3">
+              <ul aria-label="Marketplace packages" className="catalog-grid">
                 {marketplace.data.items.map((item) => (
-                  <li key={item.package_id} className="border-b pb-3 last:border-0">
+                  <li key={item.package_id} className="panel catalog-card">
+                    <div className="catalog-art" aria-hidden="true"><Glyph name="packages" /></div>
                     <strong>{item.display_name}</strong>
                     <div className="text-sm font-mono">{item.package_id}</div>
                     <p>{item.summary || "No summary provided."}</p>
                     <button className="button-link secondary" type="button" onClick={() => {
                       setSelectedPackage(item.package_id); setSelectedVersion(item.latest_stable_version ?? ""); setAcknowledged(false);
                     }}>Versions and status</button>
-                    <div className="flex items-center gap-3">
+                    <div className="catalog-actions">
                       <span className="text-sm">Latest: {item.latest_stable_version ?? "none"}</span>
                       {item.latest_stable_version ? (
                         <button
@@ -71,7 +68,7 @@ export function MarketplacePage() {
                     </div>
                     {install.isError ? <p role="alert" className="text-sm">Install failed: {install.error.message}</p> : null}
                     {install.data?.package_id === item.package_id ? (
-                      <div className="panel mt-3">
+                      <div className="release-receipt">
                         <p>Verified {install.data.package_id}@{install.data.package_version}</p>
                         <p className="break-all text-sm">Signer: {install.data.expected_signer_fingerprint}</p>
                         <p className="break-all text-sm">Archive SHA-256: {install.data.expected_archive_sha256}</p>
@@ -98,7 +95,7 @@ export function MarketplacePage() {
         ) : null}
       </section>
       {selectedPackage ? (
-        <section className="panel dashboard-content" aria-label="Exact Marketplace release">
+        <section className="panel exact-release" aria-label="Exact Marketplace release">
           <h2>{selectedPackage}</h2>
           {versions.isError ? <ErrorState error={versions.error} onRetry={() => void versions.refetch()} /> : null}
           <label>Exact version <select value={selectedVersion} onChange={(event) => {

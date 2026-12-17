@@ -4,7 +4,6 @@ import { Link, useNavigate } from "react-router-dom";
 import { useInspectPackage, useInstallPackage } from "../api/packageQueries";
 import type { PackageInspection } from "../api/packages";
 import { InlineError } from "../components/AsyncState";
-import { Brand } from "../components/Brand";
 
 export function PackageInstallPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -56,17 +55,6 @@ export function PackageInstallPage() {
 
   return (
     <main className="dashboard-shell">
-      <header className="topbar">
-        <Brand />
-        <div className="account-actions">
-          <Link className="button-link secondary" to="/packages">
-            Packages
-          </Link>
-          <Link className="button-link secondary" to="/dashboard">
-            Dashboard
-          </Link>
-        </div>
-      </header>
 
       <section className="dashboard-content" aria-labelledby="install-title">
         <p className="eyebrow">Local installation</p>
@@ -76,7 +64,7 @@ export function PackageInstallPage() {
         </p>
 
         <div className="panel" style={{ marginBottom: "1.5rem" }}>
-          <label htmlFor="package-file" className="block text-sm font-medium text-gray-900 dark:text-gray-100 mb-2">
+          <label htmlFor="package-file" className="block text-sm font-medium text-gray-900 mb-2">
             Select <code>.nervos</code> package file
           </label>
           <input
@@ -94,27 +82,27 @@ export function PackageInstallPage() {
         {inspected && (
           <div className="space-y-6">
             <div className="panel space-y-4">
-              <div className="flex items-center justify-between border-b pb-3 dark:border-gray-700">
+              <div className="flex items-center justify-between border-b pb-3">
                 <div>
-                  <h2 className="text-lg font-bold text-gray-900 dark:text-gray-100">{inspected.display_name}</h2>
+                  <h2 className="text-lg font-bold text-gray-900">{inspected.display_name}</h2>
                   <p className="font-mono text-xs text-gray-500">{inspected.package_id}@{inspected.package_version}</p>
                 </div>
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200">
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
                   Signature Verified (Ed25519)
                 </span>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                 <div>
-                  <span className="font-semibold text-gray-700 dark:text-gray-300">Signer Fingerprint:</span>
+                  <span className="font-semibold text-gray-700">Signer Fingerprint:</span>
                   <div className="flex items-center space-x-2 mt-1">
-                    <span className="font-mono text-xs p-1 bg-gray-100 dark:bg-gray-800 rounded break-all select-all">
+                    <span className="font-mono text-xs p-1 bg-gray-100 rounded break-all select-all">
                       {inspected.signer_fingerprint}
                     </span>
                     <button
                       type="button"
                       onClick={handleCopyFingerprint}
-                      className="text-xs px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded hover:bg-gray-300"
+                      className="text-xs px-2 py-1 bg-gray-200 rounded hover:bg-gray-300"
                     >
                       {isCopied ? "Copied" : "Copy"}
                     </button>
@@ -122,32 +110,32 @@ export function PackageInstallPage() {
                 </div>
 
                 <div>
-                  <span className="font-semibold text-gray-700 dark:text-gray-300">Content Digest:</span>
-                  <p className="font-mono text-xs p-1 bg-gray-100 dark:bg-gray-800 rounded break-all mt-1">
+                  <span className="font-semibold text-gray-700">Content Digest:</span>
+                  <p className="font-mono text-xs p-1 bg-gray-100 rounded break-all mt-1">
                     {inspected.content_digest}
                   </p>
                 </div>
 
                 <div>
-                  <span className="font-semibold text-gray-700 dark:text-gray-300">NervOS Compatibility:</span>
+                  <span className="font-semibold text-gray-700">NervOS Compatibility:</span>
                   <p className="text-xs mt-1">
                     {inspected.is_compatible ? (
-                      <span className="text-green-600 dark:text-green-400 font-medium">Compatible with current NervOS</span>
+                      <span className="text-green-600 font-medium">Compatible with current NervOS</span>
                     ) : (
-                      <span className="text-red-600 dark:text-red-400 font-medium">Incompatible</span>
+                      <span className="text-red-600 font-medium">Incompatible</span>
                     )}
                   </p>
                 </div>
 
                 <div>
-                  <span className="font-semibold text-gray-700 dark:text-gray-300">Entrypoint:</span>
+                  <span className="font-semibold text-gray-700">Entrypoint:</span>
                   <p className="font-mono text-xs mt-1">
                     {inspected.entrypoint_module}:{inspected.entrypoint_object}
                   </p>
                 </div>
               </div>
 
-              <div className="p-3 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded text-xs text-amber-800 dark:text-amber-200">
+              <div className="p-3 bg-amber-50 border border-amber-200 rounded text-xs text-amber-800">
                 <strong>Pre-Stage-H Isolation Notice:</strong> Installing this package prepares an isolated Python environment. Third-party packages run with explicit operator trust. Full hostile-code containment and secret management are part of Stage H.
               </div>
 

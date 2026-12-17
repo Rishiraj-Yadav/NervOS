@@ -57,7 +57,7 @@ export function ConversationsPage() {
     <main className="page-shell">
       <header className="page-header">
         <div>
-          <p className="eyebrow">Control plane</p>
+          <p className="eyebrow">Workspace / Inbox</p>
           <h1>Conversations</h1>
           <p>Interactive multi-turn conversation sessions with your agents.</p>
         </div>

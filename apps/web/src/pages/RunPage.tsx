@@ -15,7 +15,7 @@ export function RunPage() {
   if (query.isPending) return <LoadingState />;
   if (query.isError) return <ErrorState error={query.error} onRetry={() => void query.refetch()} />;
   const run = query.data;
-  return <main className="page"><Link to="/workflows">Back to workflows</Link><h1>Run #{id}</h1>
+  return <main className="page-shell"><header className="page-header"><p className="eyebrow">Execution / Run inspection</p><h1>Run #{id}</h1><Link className="text-link" to="/workflows">Back to workflows</Link></header>
     <RunItem run={run} timeline={<RunTimeline runId={id} isTerminal={!["created", "running"].includes(run.status)} />} />
   </main>;
 }

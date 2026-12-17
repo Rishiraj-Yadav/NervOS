@@ -55,7 +55,7 @@ export function SetupPage() {
         </div>
       </section>
       <section className="panel auth-panel" aria-labelledby="setup-title">
-        <p className="step">Step 1 of 1</p>
+        <p className="step">Administrator setup · Step 1 of 1</p>
         <h2 id="setup-title">Create your administrator</h2>
         <p>This account stays on your server.</p>
         <form onSubmit={(event) => void handleSubmit(event)}>

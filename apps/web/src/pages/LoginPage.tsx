@@ -28,7 +28,7 @@ export function LoginPage() {
   }
 
   return (
-    <main className="centered-page">
+    <main className="centered-page welcome-surface">
       <section className="login-wrap">
         <Brand />
         <div className="panel auth-panel" aria-labelledby="login-title">

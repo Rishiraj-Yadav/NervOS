@@ -6,7 +6,6 @@ import { MODEL_PROVIDERS } from "../api/providers";
 import { packagesQuery } from "../api/packageQueries";
 import { agentInstancesQuery, useCreateAgentInstance } from "../api/queries";
 import { ErrorState, InlineError, LoadingState } from "../components/AsyncState";
-import { Brand } from "../components/Brand";
 import { ConfigSchemaForm } from "../components/ConfigSchemaForm";
 
 const BUILTIN_KEY = "nervos.chat";
@@ -59,17 +58,6 @@ export function AgentInstancesPage() {
 
   return (
     <main className="dashboard-shell">
-      <header className="topbar">
-        <Brand />
-        <div className="account-actions">
-          <Link className="button-link secondary" to="/packages">
-            Packages
-          </Link>
-          <Link className="button-link secondary" to="/dashboard">
-            Dashboard
-          </Link>
-        </div>
-      </header>
 
       <section className="dashboard-content" aria-labelledby="agents-title">
         <p className="eyebrow">Trusted chat</p>
@@ -104,6 +92,7 @@ export function AgentInstancesPage() {
               {instances.data.items.map((instance) => (
                 <li key={instance.id}>
                   <Link className="instance-link panel" to={`/agents/${instance.id}`}>
+                    <span className="agent-initial" aria-hidden="true">{instance.display_name.slice(0, 1).toUpperCase()}</span>
                     <span className="instance-name">{instance.display_name}</span>
                     <span className="instance-detail">
                       {instance.agent_key} v{instance.agent_definition_version} ·{" "}
@@ -186,7 +175,7 @@ export function AgentInstancesPage() {
               </p>
 
               {isPackage && (
-                <div className="pt-2 border-t dark:border-gray-700">
+                <div className="pt-2 border-t">
                   <ConfigSchemaForm
                     schema={{}}
                     initialConfig={packageConfig}
