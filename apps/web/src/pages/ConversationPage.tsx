@@ -66,7 +66,7 @@ export function ConversationPage() {
   );
 
   return (
-    <main className="page-shell">
+    <main className="page-shell thread-view">
       <header
         className="page-header"
         style={{
@@ -147,12 +147,6 @@ export function ConversationPage() {
                 {/* User Message */}
                 <div
                   className="message user-message"
-                  style={{
-                    backgroundColor: "var(--accent-light, #e0f2fe)",
-                    padding: "0.75rem 1rem",
-                    borderRadius: "8px",
-                    marginBottom: "0.5rem",
-                  }}
                 >
                   <p className="eyebrow" style={{ margin: "0 0 0.25rem 0", fontSize: "0.75rem" }}>
                     User · Turn {turn.sequence}
@@ -164,11 +158,6 @@ export function ConversationPage() {
                 {turn.assistant_message ? (
                   <div
                     className="message assistant-message"
-                    style={{
-                      backgroundColor: "var(--card-bg, #f1f5f9)",
-                      padding: "0.75rem 1rem",
-                      borderRadius: "8px",
-                    }}
                   >
                     <p className="eyebrow" style={{ margin: "0 0 0.25rem 0", fontSize: "0.75rem" }}>
                       Assistant

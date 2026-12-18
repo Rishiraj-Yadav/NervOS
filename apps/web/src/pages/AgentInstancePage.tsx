@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 
 import { MODEL_PROVIDERS } from "../api/providers";
@@ -16,7 +16,6 @@ import {
   useUpdateAgentInstance,
 } from "../api/queries";
 import { ErrorState, InlineError, LoadingState } from "../components/AsyncState";
-import { Brand } from "../components/Brand";
 import { ConfigSchemaForm } from "../components/ConfigSchemaForm";
 import { RunItem } from "../components/RunItem";
 import { RunTimeline } from "../components/RunTimeline";
@@ -121,17 +120,6 @@ function AgentInstanceView({ agentInstanceId }: { agentInstanceId: number }) {
 
   return (
     <main className="dashboard-shell">
-      <header className="topbar">
-        <Brand />
-        <div className="account-actions">
-          <Link className="button-link secondary" to="/packages">
-            Packages
-          </Link>
-          <Link className="button-link secondary" to="/agents">
-            All agents
-          </Link>
-        </div>
-      </header>
 
       <section className="dashboard-content" aria-labelledby="agent-title">
         {instance.isPending ? <LoadingState message="Loading agent…" /> : null}
@@ -147,7 +135,7 @@ function AgentInstanceView({ agentInstanceId }: { agentInstanceId: number }) {
                 {instance.data.agent_key} v{instance.data.agent_definition_version}
               </span>
               {isPackage && (
-                <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-mono bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200">
+                <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-mono bg-purple-100 text-purple-800">
                   Package Agent
                 </span>
               )}
@@ -319,8 +307,8 @@ function AgentInstanceView({ agentInstanceId }: { agentInstanceId: number }) {
 
             {showConfigModal && (
               <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-                <div className="bg-white dark:bg-gray-800 rounded-lg p-6 max-w-lg w-full space-y-4 shadow-xl border dark:border-gray-700">
-                  <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100">
+                <div className="bg-white rounded-lg p-6 max-w-lg w-full space-y-4 shadow-xl border">
+                  <h3 className="text-lg font-bold text-gray-900">
                     Edit Package Configuration
                   </h3>
                   <p className="text-xs text-gray-500">
@@ -358,8 +346,8 @@ function AgentInstanceView({ agentInstanceId }: { agentInstanceId: number }) {
 
             {showRebindModal && (
               <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-                <div className="bg-white dark:bg-gray-800 rounded-lg p-6 max-w-lg w-full space-y-4 shadow-xl border dark:border-gray-700">
-                  <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100">
+                <div className="bg-white rounded-lg p-6 max-w-lg w-full space-y-4 shadow-xl border">
+                  <h3 className="text-lg font-bold text-gray-900">
                     Rebind / Rollback Agent Version
                   </h3>
                   <p className="text-xs text-gray-500">
@@ -367,14 +355,14 @@ function AgentInstanceView({ agentInstanceId }: { agentInstanceId: number }) {
                   </p>
 
                   <div className="space-y-2">
-                    <label htmlFor="target-version-select" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                    <label htmlFor="target-version-select" className="block text-sm font-medium text-gray-700">
                       Target Version
                     </label>
                     <select
                       id="target-version-select"
                       value={targetVersion}
                       onChange={(e) => setTargetVersion(e.target.value)}
-                      className="w-full p-2 border rounded dark:bg-gray-800 dark:border-gray-700 text-sm"
+                      className="w-full p-2 border rounded text-sm"
                     >
                       {matchingVersions.map((p) => (
                         <option key={p.package_version} value={p.package_version}>
@@ -384,7 +372,7 @@ function AgentInstanceView({ agentInstanceId }: { agentInstanceId: number }) {
                     </select>
                   </div>
 
-                  <div className="pt-2 border-t dark:border-gray-700">
+                  <div className="pt-2 border-t">
                     <span className="text-xs text-gray-500 block mb-1">
                       Target Configuration (optional - leave empty to attempt automatic carry-forward)
                     </span>

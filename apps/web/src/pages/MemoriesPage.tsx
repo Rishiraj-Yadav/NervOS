@@ -125,7 +125,7 @@ export function MemoriesPage() {
     <main className="page-shell">
       <header className="page-header">
         <div>
-          <p className="eyebrow">Control plane</p>
+          <p className="eyebrow">Workspace / Knowledge</p>
           <h1>Scoped Memory</h1>
           <p>Inspect, edit, and delete durable USER and AGENT scoped facts.</p>
         </div>

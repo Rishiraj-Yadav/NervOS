@@ -105,7 +105,7 @@ export function WorkflowsPage() {
   return (
     <main className="page-shell workflows-page">
       <header className="page-header">
-        <h1>Workflows</h1>
+        <div><p className="eyebrow">Execution / Orchestration</p><h1>Workflows</h1></div>
         <button type="button" onClick={() => setNewOpen((open) => !open)}>
           {newOpen ? "Cancel" : "New workflow"}
         </button>

@@ -48,10 +48,10 @@ export function SecurityPage() {
           Stored credentials are write-only: NervOS never displays a secret value again.
           Approvals authorize exactly one dispatch of one exact external action.
         </p>
-      </header>
+      <div className="section-jumps" aria-label="Security sections"><a href="#security-0">Secrets</a><a href="#security-1">Connections</a><a href="#security-2">Approvals</a><a href="#security-3">Publishers</a></div></header>
 
       <section className="panel page-card">
-        <h2>Add a secret</h2>
+        <h2 id="security-0">Add a secret</h2>
         <form
           className="integration-form"
           onSubmit={(event) => {
@@ -126,7 +126,7 @@ export function SecurityPage() {
       </section>
 
       <section className="panel page-card">
-        <h2>Account connections</h2>
+        <h2 id="security-1">Account connections</h2>
         <p>Authorize an account with an operator-configured provider. Review the requested scopes on the provider’s consent page.</p>
         {providers.isError ? <InlineError error={providers.error} /> : null}
         {providers.data?.length === 0 ? <p>No OAuth provider is configured. Ask the operator to configure account OAuth first.</p> : null}
@@ -203,7 +203,7 @@ export function SecurityPage() {
       </section>
 
       <section className="panel page-card">
-        <h2>Action approvals</h2>
+        <h2 id="security-2">Action approvals</h2>
         <p className="muted">
           An external tool call waits for one decision here. Approving licenses exactly one
           dispatch of that exact call; it cannot be recalled once sent to the provider.
@@ -249,7 +249,7 @@ export function SecurityPage() {
       </section>
 
       <section className="panel page-card">
-        <h2>Publisher trust</h2>
+        <h2 id="security-3">Publisher trust</h2>
         <p className="muted">
           Signature verification proves a package is unmodified, not that its publisher is
           trustworthy. Revoking a signer locally blocks new installs and new executions of that
