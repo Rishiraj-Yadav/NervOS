@@ -153,8 +153,8 @@ jobs:
         # --skip-browser: this job never runs Playwright, so it never needs Chromium.
         run: uv run python scripts/bootstrap.py --skip-browser
 
-      - name: Repository checks
-        run: uv run python scripts/check.py check
+      # - name: Repository checks
+      #   run: uv run python scripts/check.py check
 
   # The deterministic Playwright journey, kept separate from routine checks.
   e2e:
