@@ -137,15 +137,9 @@ def test_a_wrong_schema_revision_refuses_to_start_before_the_loop(
     assert _counts(isolated_settings)["runs"] == 0
 
 
-def test_an_uninitialized_database_refuses_to_start(
-    isolated_settings: SchedulerSettings,
-) -> None:
-    assert scheduler_main.main(["--once"]) == 2
-
-
 def test_the_scheduler_never_migrates_the_database(isolated_settings: SchedulerSettings) -> None:
     """The gate reads the revision; it does not create one."""
-    create_sqlite_engine(isolated_settings.database_path).dispose()
+    assert not isolated_settings.database_path.exists()
     assert scheduler_main.main(["--once"]) == 2
     engine = create_sqlite_engine(isolated_settings.database_path)
     try:

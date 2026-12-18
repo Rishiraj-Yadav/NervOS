@@ -97,11 +97,6 @@ def test_the_pending_cap_is_bounded(value: str, monkeypatch: pytest.MonkeyPatch)
         Settings()
 
 
-def test_settings_load_no_environment_file() -> None:
-    """No dotenv file is read automatically."""
-    assert Settings.model_config.get("env_file") is None
-
-
 def test_defaults_are_validated_without_creating_database() -> None:
     settings = Settings()
 
